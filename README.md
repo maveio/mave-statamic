@@ -1,16 +1,31 @@
-# Statamic Mave
+<a href="https://mave.io">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/mave-logo-white.svg">
+    <img src="docs/images/mave-logo.svg" alt="Mave" width="183">
+  </picture>
+</a>
 
-A Statamic plugin for mave.io.
+# Mave for Statamic
 
-Supports Statamic 5 and 6.
+### Choose Mave videos where you write
 
-Based on [statamic-iconify](https://github.com/eminos/statamic-iconify)
+Browse and embed Mave videos in the Statamic 5 and 6 Control Panel. Add the
+library to Bard or use a standalone **Mave Video** field in your blueprint.
 
-## License
+[Installation](#installation) · [Use with Bard](#use-mave-video-in-bard) ·
+[Statamic Marketplace](https://statamic.com/addons/mave/maveio)
 
-The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
+## From library to entry
 
-## How to Install
+- **Browse** folders, videos, and audio in the editor's light or dark color mode.
+- **Select** a video and see its player in the same Bard set or field.
+- **Upload** from the editor when uploads are enabled for the site.
+
+[![The Mave video library open inside a Bard set in Statamic.](docs/images/statamic-bard-library.png)](docs/images/statamic-bard-library.png)
+
+The screenshot uses [Mave demo footage](https://github.com/maveio/mave-drupal/blob/main/THIRD_PARTY_NOTICES.md).
+
+## Installation
 
 Run the following command from your project root:
 
@@ -32,7 +47,10 @@ including `/api/v1`, `MAVE_COMPONENTS_SRC` to its configured Components bundle,
 and `MAVE_CDN_ENDPOINT` to its public CDN base (for example
 `'https://cdn.example.com/space-${this.spaceId}'`).
 
-Add the following to your Antlers template:
+## Use a standalone field
+
+Add a **Mave Video** field to your blueprint. With `mave_field` as the field
+handle, add the following to your Antlers template:
 
 ```html
 <script type="module">
@@ -76,3 +94,16 @@ npm run build
 ```
 
 Use `npm run dev` for Statamic 6 and `npm run dev:statamic5` for Statamic 5.
+
+## Releases
+
+Build both Control Panel bundles and include them in the release commit. Tag
+the reviewed commit on `main`, then check the version on
+[Packagist](https://packagist.org/packages/maveio/statamic-mave) and in the
+[Statamic Marketplace](https://statamic.com/addons/mave/maveio). Enable the
+[Packagist GitHub integration](https://packagist.org/about#how-to-update-packages)
+for automatic tag imports, or use **Update** on the Packagist package page.
+
+## License
+
+[MIT](LICENSE.md). Based on [statamic-iconify](https://github.com/eminos/statamic-iconify).
