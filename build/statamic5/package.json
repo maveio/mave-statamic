@@ -1,0 +1,9 @@
+{
+    "name": "mave-statamic-vue2-build",
+    "private": true,
+    "exports": "./vite.mjs",
+    "dependencies": {
+        "@vitejs/plugin-vue2": "^2.3.4",
+        "vue": "^2.7.16"
+    }
+}

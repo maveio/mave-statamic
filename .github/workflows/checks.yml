@@ -1,0 +1,28 @@
+name: Add-on checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - run: composer audit --locked
+      - run: git ls-files -z '*.php' | xargs -0 -n 1 php -l
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build

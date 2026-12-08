@@ -1,16 +1,19 @@
 {
     "private": true,
+    "name": "mave-statamic",
     "scripts": {
-        "dev": "vite",
-        "build": "vite build"
+        "dev": "vite --mode statamic6",
+        "dev:statamic5": "vite --mode statamic5",
+        "build": "vite build --mode statamic5 && vite build --mode statamic6"
     },
+    "workspaces": ["build/statamic5"],
     "devDependencies": {
-        "@vitejs/plugin-vue2": "^2.2.0",
+        "@statamic/cms": "file:vendor/statamic/cms/resources/dist-package",
         "autoprefixer": "^10.4.14",
-        "ky": "^0.33.3",
-        "laravel-vite-plugin": "^0.7.2",
+        "laravel-vite-plugin": "^2.0.0",
         "postcss": "^8.4.23",
         "tailwindcss": "^3.3.2",
-        "vite": "^4.0.0"
+        "vite": "^7.0.0",
+        "vue": "^3.5.0"
     }
 }

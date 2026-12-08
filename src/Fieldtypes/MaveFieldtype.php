@@ -2,27 +2,45 @@
 
 namespace StatamicMave\Fieldtypes;
 
-use Statamic\Fields\Fieldtype;
-
+use DomainException;
 use Firebase\JWT\JWT;
+use Statamic\Fields\Fieldtype;
 
 class MaveFieldtype extends Fieldtype
 {
+    protected function configFieldItems(): array
+    {
+        return [
+            'inline_picker' => [
+                'display' => 'Inline video library',
+                'instructions' => 'Show the video library inside the field. Enable this for Mave fields in Bard sets.',
+                'type' => 'toggle',
+                'default' => false,
+            ],
+        ];
+    }
+
     public function preload()
     {
-        $key = config('mave.key'); // mave.io API key
+        $key = trim((string) config('mave.key'));
+        $subject = trim((string) config('mave.sub'));
+        $token = null;
 
-        $payload = [
-            'sub' => config('mave.sub'),    // mave.io collection id
-            'exp' => time() + 3600,         // Current epoch plus 3600 seconds
-        ];
-
-        $jwt = JWT::encode($payload, $key, 'HS256');
+        if ($key !== '' && $subject !== '') {
+            try {
+                $token = JWT::encode(['sub' => $subject, 'exp' => time() + 3600], $key, 'HS256');
+            } catch (DomainException) {
+                // Keep the editor available while the Mave configuration is corrected.
+            }
+        }
 
         return [
-            'maveApi'    => $jwt,
+            'maveApi'    => $token,
             'maveTheme'  => config('mave.theme'),
             'maveUpload' => config('mave.upload'),
+            'maveApiEndpoint' => config('mave.api_endpoint'),
+            'maveCdnEndpoint' => config('mave.cdn_endpoint'),
+            'maveComponentsSrc' => config('mave.components_src'),
         ];
     }
 
